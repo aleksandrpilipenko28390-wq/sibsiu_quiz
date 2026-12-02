@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com/recaptcha/ https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.storage.yandexcloud.net https://storage.yandexcloud.net https://firebasestorage.googleapis.com; media-src 'self' blob: https://*.storage.yandexcloud.net https://storage.yandexcloud.net https://firebasestorage.googleapis.com; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseappcheck.googleapis.com https://functions.yandexcloud.net https://*.storage.yandexcloud.net https://storage.yandexcloud.net; frame-src https://sibsio.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<meta name="format-detection" content="telephone=no">
+<title>Квиз СибГИУ — Ведущий</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body data-page="admin">
+
+<div id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <div class="pwCard">
+    <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+    <h2 id="pwTitle">Панель ведущего</h2>
+    <p id="pwDesc">Введите пароль, чтобы открыть панель администратора.</p>
+    <input id="pwInput" type="password" autocomplete="current-password" placeholder="Пароль" aria-label="Пароль" onkeydown="if(event.key==='Enter')checkPassword()">
+    <div class="errMsg" id="pwErr" role="alert"></div>
+    <div class="pwActions">
+      <button type="button" class="btn btn-ghost" onclick="closePasswordModal()">Отмена</button>
+      <button type="button" class="btn btn-primary" id="pwSubmitBtn" onclick="checkPassword()">Войти</button>
+    </div>
+  </div>
+</div>
+
+<div id="blockModal" role="dialog" aria-modal="true" aria-labelledby="blockTitle" onclick="if(event.target===this)requestClose()"></div>
+<div id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" onclick="if(event.target===this)closeConfirm()"></div>
+
+<div class="screen active" id="adminScreen">
+  <header class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true"></span><span>Квиз СибГИУ</span><span class="crumb">Админ-панель</span></div>
+    <div class="topActions">
+      <span class="conn" role="status"><i></i><b>Подключение…</b></span>
+      <button type="button" class="backBtn" onclick="goHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Сменить роль</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <aside class="adminSide" id="adminSide">
+      <div class="field">
+        <label for="limitInput">Лимит участников</label>
+        <input type="number" id="limitInput" min="1" max="500" value="50" inputmode="numeric">
+      </div>
+      <div id="statusPillWrap" aria-live="polite"></div>
+      <button class="btn btn-primary" id="openRegBtn" onclick="adminOpenRegistration()">Открыть регистрацию</button>
+      <button class="btn btn-primary" id="startFirstBtn" style="display:none" onclick="adminStartQuestion()">Начать квиз</button>
+      <button class="btn btn-primary" id="catNextBtn" style="display:none" onclick="adminOpenCategoryQuestion()">Далее</button>
+      <button class="btn btn-primary" id="revealBtn" style="display:none" onclick="adminReveal()">Показать результаты</button>
+      <button class="btn btn-primary" id="nextBtn" style="display:none" onclick="adminStartQuestion()">Следующий вопрос</button>
+      <button class="btn btn-primary" id="finishBtn" style="display:none" onclick="adminFinish()">Завершить и показать итоги</button>
+      <button class="btn btn-danger" onclick="adminReset()">Сбросить всё</button>
+    </aside>
+    <main class="adminMain" id="adminMain"></main>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-check-compat.js"></script>
+<script src="config.js?v=3"></script>
+<script src="questions.js?v=2"></script>
+<script src="app.js?v=23"></script>
+</body>
+</html>
